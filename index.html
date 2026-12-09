@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <meta name="color-scheme" content="dark">
+
+  <title>С днём рождения, мамочка</title>
+  <meta name="description" content="Сайт-поздравление для мамы. Luxury Black &amp; Gold.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="С днём рождения, мамочка">
+  <meta property="og:description" content="Сегодня особенный день. И у меня есть кое-что для тебя...">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Иконка: золотой монограммный ромб -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080808'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)' fill='none' stroke='%23C5A45A' stroke-width='2'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='22' fill='%23E8D8B4' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+
+  <!-- Шрифты: Cormorant Garamond, Montserrat, Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=4">
+
+  <!-- Скрываем контент до анимации только там, где анимации действительно будут -->
+  <script>
+    if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js');
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ===== Фон ===== -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__glow bg__glow--1"></div>
+    <div class="bg__glow bg__glow--2"></div>
+    <div class="bg__glow bg__glow--3"></div>
+    <div class="bg__dim"></div>
+    <div class="bg__vignette"></div>
+    <div class="bg__grain"></div>
+  </div>
+
+  <!-- ===== Золотые частицы ===== -->
+  <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+
+  <!-- Мягкое золотое свечение в финале -->
+  <div class="end-glow" id="endGlow" aria-hidden="true"></div>
+
+  <!-- ===== Музыка ===== -->
+  <audio id="bgMusic" src="assets/audio/background.mp3" loop preload="metadata"></audio>
+
+  <div class="sound" id="sound">
+    <button class="sound__btn" id="soundToggle" type="button" aria-pressed="false" aria-label="Включить музыку" title="Включить музыку">
+      <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+    <div class="sound__panel" id="soundPanel">
+      <label class="sr-only" for="volume">Громкость музыки</label>
+      <input class="sound__range" id="volume" type="range" min="0" max="1" step="0.01" value="0.4">
+    </div>
+  </div>
+
+  <!-- Затемнение при переходе -->
+  <div class="veil" id="veil" aria-hidden="true"></div>
+
+  <main>
+
+    <!-- ================= ЭКРАН 1 · ПРИГЛАШЕНИЕ ================= -->
+    <section class="section section--intro is-active" id="invitation" aria-labelledby="invitationTitle">
+      <div class="frame" aria-hidden="true">
+        <span class="frame__corner frame__corner--tl"></span>
+        <span class="frame__corner frame__corner--tr"></span>
+        <span class="frame__corner frame__corner--bl"></span>
+        <span class="frame__corner frame__corner--br"></span>
+        <span class="frame__gem"></span>
+      </div>
+
+      <div class="intro">
+        <p class="eyebrow" data-reveal>Happy Birthday · Mama</p>
+
+        <h1 class="intro__title" id="invitationTitle">
+          <span class="mask"><span class="line">Сегодня</span></span>
+          <span class="mask"><span class="line"><em>особенный</em> день.</span></span>
+        </h1>
+
+        <p class="intro__lead" data-reveal>И у меня есть кое-что для тебя...</p>
+
+        <button class="btn" id="openBtn" type="button" data-reveal>
+          <span class="btn__text">Открыть поздравление</span>
+          <svg class="btn__arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <p class="intro__note" data-reveal>Лучше со звуком — так теплее</p>
+      </div>
+    </section>
+
+    <!-- ================= ЭКРАН 2 · ПОЗДРАВЛЕНИЕ ================= -->
+    <section class="section section--birthday" id="birthday" aria-labelledby="birthdayTitle">
+      <div class="birthday">
+        <p class="eyebrow" data-reveal>С днём рождения</p>
+
+        <h2 class="birthday__title" id="birthdayTitle" tabindex="-1">
+          <span class="mask"><span class="line">С днём рождения,</span></span>
+          <span class="mask"><span class="line"><em>мамочка!</em></span></span>
+        </h2>
+
+        <div class="ornament" data-reveal aria-hidden="true">
+          <span class="ornament__line"></span>
+          <span class="ornament__gem"></span>
+          <span class="ornament__line"></span>
+        </div>
+
+        <p class="birthday__main" data-reveal>Ты — самое дорогое, что у меня есть.</p>
+
+        <p class="birthday__sub" data-reveal>
+          Пусть каждый новый день приносит тебе счастье, тепло
+          и&nbsp;множество поводов улыбаться.
+        </p>
+
+        <button class="btn btn--next" id="nextBtn" type="button" data-reveal>
+          <span class="btn__text">Далее</span>
+          <svg class="btn__arrow btn__arrow--down" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 4v15M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ================= ЭКРАН 3 · ПИСЬМО ================= -->
+    <section class="section section--letter" id="letter" aria-labelledby="letterTitle">
+      <div class="letter-wrap">
+        <p class="eyebrow" data-reveal>Моё письмо</p>
+
+        <article class="letter">
+          <div class="letter__frame" aria-hidden="true"></div>
+
+          <div class="letter__inner">
+            <h2 class="letter__title" id="letterTitle" tabindex="-1" data-reveal>
+              Мамочка, <em>родная</em>
+            </h2>
+
+            <div class="letter__body">
+              <p data-reveal>
+                Сегодня твой день. И мне хочется, чтобы он начался с улыбки — той самой,
+                которую я помню с детства и которая до сих пор делает любой день теплее.
+              </p>
+              <p data-reveal>
+                Спасибо тебе за всё. За бессонные ночи и тёплые руки, за слова, которые
+                поддерживали меня тогда, когда я в них больше всего нуждался. За то,
+                что ты всегда верила в меня — даже когда я сам в себя не верил.
+              </p>
+              <p data-reveal>
+                Я знаю: иногда я бываю занят, забываю позвонить, говорю меньше, чем
+                чувствую. Но нет ни одного дня, когда я не был бы благодарен за то,
+                что ты — моя мама.
+              </p>
+              <p data-reveal>
+                Пусть этот год будет к тебе по-настоящему добрым. Пусть здоровье не
+                подводит, глаза светятся от счастья, а рядом всегда будут люди,
+                которые тебя любят. Я обещаю быть рядом.
+              </p>
+            </div>
+
+            <p class="letter__closing" data-reveal>Я очень тебя люблю, мамочка!</p>
+
+            <p class="letter__sign" data-reveal>
+              С любовью,
+              <span>твой сын</span>
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== ТВ-сюрприз: YouTube с песней ===== -->
+  <div class="tv" id="tvMode" aria-hidden="true">
+    <div class="tv__backdrop"></div>
+
+    <div class="tv__dialog" role="dialog" aria-modal="true" aria-labelledby="tvTitle">
+      <button class="tv__close" id="tvClose" type="button" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <p class="tv__eyebrow">Музыкальный сюрприз</p>
+      <h2 class="tv__title" id="tvTitle">С днём рождения, <em>мамочка!</em></h2>
+      <p class="tv__sub">Пусть эта песня звучит для тебя</p>
+
+      <div class="tv__stage" id="tvStage">
+        <div id="ytPlayer"></div>
+        <button class="tv__play" id="tvPlay" type="button">
+          <span class="tv__play-icon" aria-hidden="true"></span>
+          <span>Включить песню</span>
+        </button>
+      </div>
+
+      <div class="tv__actions">
+        <a class="tv__link" id="tvYoutubeLink" href="https://www.youtube.com/watch?v=vNCDAvLxy_Y" target="_blank" rel="noopener">
+          Открыть в YouTube
+        </a>
+        <button class="tv__skip" id="tvSkip" type="button">Вернуться на сайт</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Скрипты ===== -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="js/particles.js?v=2"></script>
+  <script defer src="js/animations.js?v=2"></script>
+  <script defer src="js/main.js?v=4"></script>
+
+  <noscript>
+    <style>
+      .sound, .scroll-hint__line { display: none; }
+    </style>
+  </noscript>
+</body>
+</html>
