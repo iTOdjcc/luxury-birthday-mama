@@ -1187,10 +1187,12 @@ body { overflow: hidden; height: 100%; }
 /* Содержимое активной секции всегда видно, даже если GSAP не сработал */
 .section.is-active [data-reveal] {
   opacity: 1 !important;
+  visibility: visible !important;
   transform: none !important;
 }
 .section.is-active .mask .line {
   transform: none !important;
+  visibility: visible !important;
 }
 
 /* Подсказка «Листайте вниз» больше не нужна — переходим только по кнопкам */
