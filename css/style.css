@@ -786,7 +786,8 @@ a { color: inherit; text-decoration: none; }
   transform: translateY(112%);
 }
 .js:not(.no-anim) .letter {
-  opacity: 0;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 .js:not(.no-anim) .frame {
   opacity: 0;
