@@ -979,3 +979,18 @@ body { overflow: hidden; height: 100%; }
 
   .veil { display: none; }
 }
+/* Исправление отображения письма */
+.section--letter {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  justify-content: flex-start !important;
+  height: 100vh;
+  height: 100dvh;
+  padding-top: 90px;
+  padding-bottom: 90px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.letter-wrap {
+  flex-shrink: 0;
+}
