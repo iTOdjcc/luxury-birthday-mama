@@ -993,5 +993,5 @@ body { overflow: hidden; height: 100%; }
 
 .section--letter.is-active .letter-wrap {
   flex-shrink: 0;
+  }
 }
-
